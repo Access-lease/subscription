@@ -7,7 +7,7 @@ members = ["common"]
 edition = "2021"
 rust-version = "1.91"
 license = "MIT"
-repository = "https://github.com/SynapsVault/subscription"
+repository = "https://github.com/Access-lease/subscription"
 
 [workspace.metadata.build]
 # Consumed by .github/workflows/ci.yml to emit the build manifest
