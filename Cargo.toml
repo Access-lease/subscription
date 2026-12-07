@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+# `common` is vendored into this repo so the contract builds standalone.
+members = ["common"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.91"
+license = "MIT"
+repository = "https://github.com/SynapsVault/subscription"
+
+[workspace.metadata.build]
+# Consumed by .github/workflows/ci.yml to emit the build manifest
+# (commit, toolchain, SDK, and CLI versions) alongside the WASM files.
+sdk = "soroban-sdk 29.0.0"
+cli = "stellar-cli"
+
+[workspace.dependencies]
+soroban-sdk = { version = "29.0.0" }
+
+[package]
+name = "subscription"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+common = { path = "common" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+proptest = "1.11.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
